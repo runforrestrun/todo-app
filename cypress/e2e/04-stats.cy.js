@@ -60,12 +60,12 @@ describe('Todo Stats and Display', () => {
 
   it('should display progress bar', () => {
     // Add a todo
-    cy.get('#todo-input').type('Task to complete')
+    cy.get('.input-field').type('Task to complete')
     cy.get('button').contains(/Add|\+/).click()
     
-    // Progress bar should be visible
+    // Progress bar container should be visible; progress element should exist (may be 0% width)
     cy.get('.progress-bar').should('be.visible')
-    cy.get('.progress').should('be.visible')
+    cy.get('.progress').should('exist')
   })
 
   it('should update progress bar based on completion percentage', () => {

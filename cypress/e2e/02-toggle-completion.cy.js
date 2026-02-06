@@ -78,7 +78,7 @@ describe('Toggle Todo Completion', () => {
 
   it('should handle multiple todos completion independently', () => {
     // Add another todo
-    cy.get('#todo-input').type('Another task')
+    cy.get('.input-field').type('Another task')
     cy.get('button').contains(/Add|\+/).click()
     
     // Complete first todo
