@@ -1,73 +1,186 @@
 <template>
   <footer class="todo-footer">
     <div class="stats">
-      <span class="stat">
-        <strong>{{ store.totalCount }}</strong> total
-      </span>
-      <span class="stat">
-        <strong>{{ store.completedCount }}</strong> completed
-      </span>
-      <span class="stat remaining">
-        <strong>{{ store.remainingCount }}</strong> remaining
-      </span>
+      <div class="stat">
+        <div class="stat-label">Total</div>
+        <div class="stat-value">{{ store.totalCount }}</div>
+      </div>
+      <div class="stat stat-success">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value">{{ store.completedCount }}</div>
+      </div>
+      <div class="stat stat-remaining">
+        <div class="stat-label">Remaining</div>
+        <div class="stat-value">{{ store.remainingCount }}</div>
+      </div>
+    </div>
+    <div v-if="store.totalCount > 0" class="progress-bar">
+      <div class="progress" :style="{ width: progressPercentage + '%' }"></div>
     </div>
   </footer>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useTodoStore } from '../stores/todoStore'
 
 const store = useTodoStore()
+
+const progressPercentage = computed(() => {
+  if (store.totalCount === 0) return 0
+  return Math.round((store.completedCount / store.totalCount) * 100)
+})
 </script>
 
 <style scoped>
 .todo-footer {
   margin-top: 2rem;
   padding: 1.5rem;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 0.5rem;
-  text-align: center;
-  font-size: 0.95rem;
+  background-color: white;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .stats {
-  display: flex;
-  justify-content: space-around;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .stat {
-  color: #666;
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--color-neutral-50);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
 }
 
-.stat strong {
-  color: #667eea;
-  font-size: 1.2rem;
-  display: block;
-  margin-bottom: 0.25rem;
+.stat:hover {
+  background-color: var(--color-neutral-100);
 }
 
-.stat.remaining strong {
-  color: #e74c3c;
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-neutral-500);
+  margin-bottom: 0.5rem;
 }
 
-@media (max-width: 768px) {
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+}
+
+.stat-success .stat-label {
+  color: var(--color-success);
+}
+
+.stat-success .stat-value {
+  color: var(--color-success);
+}
+
+.stat-remaining .stat-label {
+  color: var(--color-danger);
+}
+
+.stat-remaining .stat-value {
+  color: var(--color-danger);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-neutral-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .todo-footer {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+  }
+
   .stats {
-    flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .stat {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+    padding: 0.875rem;
   }
 
-  .stat strong {
-    display: inline;
-    margin: 0;
+  .stat-label {
+    font-size: 0.7rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .stat-value {
+    font-size: 1.75rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .todo-footer {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border-radius: 0.875rem;
+  }
+
+  .stats {
+    gap: 1.5rem;
+  }
+
+  .stat {
+    padding: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .stat-value {
+    font-size: 2.25rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .todo-footer {
+    margin-top: 3rem;
+    padding: 2rem;
+  }
+
+  .stats {
+    gap: 2rem;
+  }
+
+  .stat {
+    padding: 1.5rem;
+  }
+
+  .stat-value {
+    font-size: 2.5rem;
+  }
+
+  .stat:hover {
+    background-color: var(--color-primary-light);
   }
 }
 </style>
