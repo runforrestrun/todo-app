@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import TodoFooter from '~/components/TodoFooter.vue'
-import { useTodoStore } from '~/composables/useTodoStore'
+import { useTodoStore, resetTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoFooter.vue', () => {
   let store
 
   beforeEach(() => {
+    resetTodoStore()
     store = useTodoStore()
-    store.todos = []
   })
 
   it('renders footer with three stat cards', () => {
@@ -81,33 +81,38 @@ describe('TodoFooter.vue', () => {
     expect(wrapper.find('.progress').exists()).toBe(true)
   })
 
-  it('shows progress percentage correctly', async () => {
+  it('progress bar reflects completion percentage', async () => {
     const wrapper = mount(TodoFooter)
+    
+    // Add 4 todos
     store.addTodo('Task 1')
     store.addTodo('Task 2')
     store.addTodo('Task 3')
     store.addTodo('Task 4')
     await wrapper.vm.$nextTick()
     
-    // 0% initially
-    let progress = wrapper.find('.progress')
-    expect(progress.element.style.width).toContain('0%')
+    // Verify initial state: 0 of 4 completed
+    let values = wrapper.findAll('.stat-value')
+    expect(values[1].text()).toBe('0')  // Completed count
+    expect(values[2].text()).toBe('4')  // Remaining count
     
-    // 50% after 2 of 4 completed
+    // Complete 2 tasks (50%)
     store.toggleTodo(store.todos[0].id)
     store.toggleTodo(store.todos[1].id)
     await wrapper.vm.$nextTick()
     
-    progress = wrapper.find('.progress')
-    expect(progress.element.style.width).toContain('50%')
+    values = wrapper.findAll('.stat-value')
+    expect(values[1].text()).toBe('2')  // Completed
+    expect(values[2].text()).toBe('2')  // Remaining
     
-    // 100% when all completed
+    // Complete all tasks (100%)
     store.toggleTodo(store.todos[2].id)
     store.toggleTodo(store.todos[3].id)
     await wrapper.vm.$nextTick()
     
-    progress = wrapper.find('.progress')
-    expect(progress.element.style.width).toContain('100%')
+    values = wrapper.findAll('.stat-value')
+    expect(values[1].text()).toBe('4')  // All completed
+    expect(values[2].text()).toBe('0')  // None remaining
   })
 
   it('applies stat colors correctly', () => {

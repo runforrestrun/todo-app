@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import TodoItem from '~/components/TodoItem.vue'
-import { useTodoStore } from '~/composables/useTodoStore'
+import { useTodoStore, resetTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoItem.vue', () => {
   let store
 
   beforeEach(() => {
+    resetTodoStore()
     store = useTodoStore()
-    store.todos = []
     store.addTodo('Test task')
   })
 

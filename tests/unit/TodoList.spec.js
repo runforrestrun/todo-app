@@ -1,12 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import TodoList from '~/components/TodoList.vue'
-import { useTodoStore } from '~/composables/useTodoStore'
+import { useTodoStore, resetTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoList.vue', () => {
   beforeEach(() => {
-    const store = useTodoStore()
-    store.todos = []
+    resetTodoStore()
   })
 
   it('shows empty state when no todos', () => {

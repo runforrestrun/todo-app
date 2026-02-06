@@ -1,12 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import TodoInput from '~/components/TodoInput.vue'
-import { useTodoStore } from '~/composables/useTodoStore'
+import { useTodoStore, resetTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoInput.vue', () => {
   beforeEach(() => {
-    const store = useTodoStore()
-    store.todos = []
+    resetTodoStore()
   })
 
   it('renders input field and button', () => {

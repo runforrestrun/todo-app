@@ -65,13 +65,19 @@ describe('useTodoStore Composable', () => {
   })
 
   describe('counts', () => {
+    beforeEach(() => {
+      resetTodoStore()
+    })
+
     it('should track total count', () => {
+      const store = useTodoStore()
       expect(store.totalCount.value).toBe(0)
       store.addTodo('Todo 1')
       expect(store.totalCount.value).toBe(1)
     })
 
     it('should track completed count', () => {
+      const store = useTodoStore()
       store.addTodo('Todo 1')
       store.addTodo('Todo 2')
       expect(store.completedCount.value).toBe(0)
@@ -81,6 +87,7 @@ describe('useTodoStore Composable', () => {
     })
 
     it('should track remaining count', () => {
+      const store = useTodoStore()
       store.addTodo('Todo 1')
       store.addTodo('Todo 2')
       expect(store.remainingCount.value).toBe(2)
