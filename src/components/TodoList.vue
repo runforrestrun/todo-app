@@ -28,8 +28,8 @@ const store = useTodoStore()
 .empty-state {
   text-align: center;
   padding: 3rem 1.5rem;
-  background-color: white;
-  border: 1.5px dashed var(--color-neutral-200);
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-300);
   border-radius: 0.75rem;
   color: var(--color-neutral-500);
 }

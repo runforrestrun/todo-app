@@ -40,8 +40,8 @@ const store = useTodoStore()
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem;
-  background-color: white;
-  border: 1px solid var(--color-neutral-200);
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-300);
   border-radius: 0.625rem;
   transition: all 0.2s ease;
   margin-bottom: 0.75rem;
@@ -53,7 +53,7 @@ const store = useTodoStore()
 }
 
 .todo-item.completed {
-  background-color: var(--color-neutral-50);
+  background-color: var(--color-neutral-200);
 }
 
 .item-content {
@@ -73,7 +73,7 @@ const store = useTodoStore()
   appearance: none;
   border: 2px solid var(--color-neutral-300);
   border-radius: 0.375rem;
-  background-color: white;
+  background-color: var(--color-neutral-200);
   transition: all 0.2s ease;
 }
 
@@ -123,7 +123,7 @@ const store = useTodoStore()
 }
 
 .delete-btn:hover {
-  background-color: #fee;
+  background-color: rgba(255, 107, 107, 0.15);
   color: var(--color-danger);
 }
 

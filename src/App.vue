@@ -27,14 +27,14 @@ import TodoFooter from './components/TodoFooter.vue'
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: var(--color-neutral-50);
+  background: linear-gradient(135deg, var(--color-neutral-50) 0%, #0a0f1a 100%);
 }
 
 .app-header {
-  background-color: white;
-  border-bottom: 1px solid var(--color-neutral-200);
+  background-color: var(--color-neutral-100);
+  border-bottom: 1px solid var(--color-neutral-300);
   padding: 1.5rem 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .header-content {
@@ -47,14 +47,14 @@ import TodoFooter from './components/TodoFooter.vue'
   margin: 0;
   font-size: 1.75rem;
   font-weight: 600;
-  color: var(--color-neutral-900);
+  color: var(--color-primary);
   letter-spacing: -0.02em;
 }
 
 .header-subtitle {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
-  color: var(--color-neutral-500);
+  color: var(--color-neutral-700);
 }
 
 .app-main {

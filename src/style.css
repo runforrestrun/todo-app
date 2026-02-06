@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  /* Sailboat UI Color Palette */
-  --color-primary: #0066cc;
-  --color-primary-light: #e6f2ff;
-  --color-primary-dark: #004599;
-  --color-success: #00a854;
-  --color-danger: #ff4d4f;
-  --color-warning: #faad14;
-  --color-neutral-50: #fafbfc;
-  --color-neutral-100: #f5f6f8;
-  --color-neutral-200: #e8eaed;
-  --color-neutral-300: #d1d5db;
-  --color-neutral-500: #6b7280;
-  --color-neutral-700: #374151;
-  --color-neutral-900: #1f2937;
+  /* Sailboat UI Dark Theme Color Palette */
+  --color-primary: #4d9aff;
+  --color-primary-light: #1a3a4d;
+  --color-primary-dark: #2d6fa3;
+  --color-success: #00d46f;
+  --color-danger: #ff6b6b;
+  --color-warning: #ffc53d;
+  --color-neutral-50: #0f1419;
+  --color-neutral-100: #1a1f2a;
+  --color-neutral-200: #2a2f3f;
+  --color-neutral-300: #3a3f4f;
+  --color-neutral-500: #8890a0;
+  --color-neutral-700: #b0b8c0;
+  --color-neutral-900: #e4e8f0;
 
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   line-height: 1.6;

@@ -36,10 +36,10 @@ const progressPercentage = computed(() => {
 .todo-footer {
   margin-top: 2rem;
   padding: 1.5rem;
-  background-color: white;
-  border: 1px solid var(--color-neutral-200);
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-300);
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .stats {
@@ -52,13 +52,13 @@ const progressPercentage = computed(() => {
 .stat {
   text-align: center;
   padding: 1rem;
-  background-color: var(--color-neutral-50);
+  background-color: var(--color-neutral-200);
   border-radius: 0.5rem;
   transition: all 0.2s ease;
 }
 
 .stat:hover {
-  background-color: var(--color-neutral-100);
+  background-color: var(--color-neutral-300);
 }
 
 .stat-label {
@@ -66,7 +66,7 @@ const progressPercentage = computed(() => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-neutral-500);
+  color: var(--color-neutral-700);
   margin-bottom: 0.5rem;
 }
 
@@ -95,7 +95,7 @@ const progressPercentage = computed(() => {
 .progress-bar {
   width: 100%;
   height: 8px;
-  background-color: var(--color-neutral-200);
+  background-color: var(--color-neutral-300);
   border-radius: 4px;
   overflow: hidden;
 }

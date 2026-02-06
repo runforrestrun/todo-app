@@ -52,11 +52,11 @@ form {
 .input-field {
   flex: 1;
   padding: 0.75rem 1rem;
-  border: 1.5px solid var(--color-neutral-200);
+  border: 1.5px solid var(--color-neutral-300);
   border-radius: 0.5rem;
   font-size: 1rem;
   font-family: inherit;
-  background-color: white;
+  background-color: var(--color-neutral-100);
   color: var(--color-neutral-900);
   transition: all 0.2s ease;
 }
@@ -65,11 +65,11 @@ form {
   outline: none;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-light);
-  background-color: white;
+  background-color: var(--color-neutral-100);
 }
 
 .input-field::placeholder {
-  color: var(--color-neutral-400);
+  color: var(--color-neutral-500);
 }
 
 .submit-btn {
