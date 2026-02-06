@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest --coverage"
+    "test:coverage": "vitest --coverage",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "cypress:run:chrome": "cypress run --browser chrome",
+    "cypress:run:firefox": "cypress run --browser firefox"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.18",
@@ -22,6 +26,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/test-utils": "^2.4.6",
+    "cypress": "^15.10.0",
     "happy-dom": "^20.5.0",
     "vite": "^7.2.4",
     "vitest": "^4.0.18"
