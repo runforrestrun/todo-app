@@ -2,13 +2,13 @@
   <footer class="todo-footer">
     <div class="stats">
       <span class="stat">
-        <strong>{{ totalCount }}</strong> total
+        <strong>{{ store.totalCount }}</strong> total
       </span>
       <span class="stat">
-        <strong>{{ completedCount }}</strong> completed
+        <strong>{{ store.completedCount }}</strong> completed
       </span>
       <span class="stat remaining">
-        <strong>{{ remainingCount }}</strong> remaining
+        <strong>{{ store.remainingCount }}</strong> remaining
       </span>
     </div>
   </footer>
@@ -18,10 +18,6 @@
 import { useTodoStore } from '../stores/todoStore'
 
 const store = useTodoStore()
-
-const totalCount = store.totalCount
-const completedCount = store.completedCount
-const remainingCount = store.remainingCount
 </script>
 
 <style scoped>
