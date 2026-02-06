@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { useTodoStore } from '../stores/todoStore'
+import { useTodoStore } from '~/composables/useTodoStore'
 
 defineProps({
   todo: {

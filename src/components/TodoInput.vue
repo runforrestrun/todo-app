@@ -21,7 +21,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useTodoStore } from '../stores/todoStore'
+import { useTodoStore } from '~/composables/useTodoStore'
 
 const inputValue = ref('')
 const store = useTodoStore()

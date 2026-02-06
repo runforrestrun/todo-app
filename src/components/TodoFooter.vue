@@ -14,7 +14,7 @@
         <div class="stat-value">{{ store.remainingCount }}</div>
       </div>
     </div>
-    <div v-if="store.totalCount > 0" class="progress-bar">
+    <div :class="['progress-bar', { 'hidden': store.totalCount === 0 }]">
       <div class="progress" :style="{ width: progressPercentage + '%' }"></div>
     </div>
   </footer>
@@ -22,7 +22,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useTodoStore } from '../stores/todoStore'
+import { useTodoStore } from '~/composables/useTodoStore'
 
 const store = useTodoStore()
 
@@ -106,6 +106,8 @@ const progressPercentage = computed(() => {
   border-radius: 4px;
   transition: width 0.3s ease;
 }
+
+.hidden { display: none; }
 
 /* Mobile Responsive */
 @media (max-width: 480px) {

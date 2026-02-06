@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { useTodoStore } from '../stores/todoStore'
+import { useTodoStore } from '~/composables/useTodoStore'
 import TodoItem from './TodoItem.vue'
 
 const store = useTodoStore()
