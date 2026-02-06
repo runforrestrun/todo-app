@@ -74,12 +74,12 @@ if [ "$RUN_E2E" = true ]; then
     
     # Wait for server to start
     echo "Waiting for server to start..."
-    sleep 5
+    sleep 10
     
     # Check if server started
     if ! curl -s http://localhost:3000 > /dev/null; then
       echo -e "${YELLOW}Server may take longer, waiting a bit more...${NC}"
-      sleep 3
+      sleep 5
     fi
   fi
   
