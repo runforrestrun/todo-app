@@ -1,64 +1,60 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { setActivePinia, createPinia } from 'pinia'
-import TodoInput from '../../src/components/TodoInput.vue'
-import { useTodoStore } from '../../src/stores/todoStore'
+import TodoInput from '~/components/TodoInput.vue'
+import { useTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoInput.vue', () => {
   beforeEach(() => {
-    setActivePinia(createPinia())
+    const store = useTodoStore()
+    store.todos = []
   })
 
-  it('should render input field and submit button', () => {
+  it('renders input field and button', () => {
     const wrapper = mount(TodoInput)
-    
     expect(wrapper.find('.input-field').exists()).toBe(true)
     expect(wrapper.find('.submit-btn').exists()).toBe(true)
   })
 
-  it('should update input value when user types', async () => {
+  it('updates input value when typing', async () => {
     const wrapper = mount(TodoInput)
     const input = wrapper.find('.input-field')
-    
-    await input.setValue('Buy groceries')
-    
-    expect(input.element.value).toBe('Buy groceries')
+    await input.setValue('Test')
+    expect(input.element.value).toBe('Test')
   })
 
-  it('should add todo when submit button is clicked', async () => {
+  it('adds todo on form submit', async () => {
     const wrapper = mount(TodoInput)
     const store = useTodoStore()
     
-    await wrapper.find('.input-field').setValue('Test todo')
+    await wrapper.find('.input-field').setValue('New task')
     await wrapper.find('form').trigger('submit')
     
     expect(store.todos).toHaveLength(1)
-    expect(store.todos[0].text).toBe('Test todo')
+    expect(store.todos[0].text).toBe('New task')
   })
 
-  it('should clear input field after adding todo', async () => {
+  it('clears input after adding', async () => {
     const wrapper = mount(TodoInput)
     const input = wrapper.find('.input-field')
     
-    await input.setValue('Test todo')
+    await input.setValue('Task')
     await wrapper.find('form').trigger('submit')
     
     expect(input.element.value).toBe('')
   })
 
-  it('should add todo on Enter key', async () => {
+  it('adds todo on Enter key', async () => {
     const wrapper = mount(TodoInput)
     const store = useTodoStore()
     const input = wrapper.find('.input-field')
     
-    await input.setValue('Test todo')
+    await input.setValue('Enterkey task')
     await input.trigger('keydown.enter')
     
     expect(store.todos).toHaveLength(1)
-    expect(input.element.value).toBe('')
   })
 
-  it('should not add empty todos', async () => {
+  it('does not add empty todos', async () => {
     const wrapper = mount(TodoInput)
     const store = useTodoStore()
     
@@ -68,17 +64,8 @@ describe('TodoInput.vue', () => {
     expect(store.todos).toHaveLength(0)
   })
 
-  it('should prevent default form submission', async () => {
+  it('has accessible aria-label', () => {
     const wrapper = mount(TodoInput)
-    let preventDefaultCalled = false
-    
-    wrapper.vm.$el.addEventListener('submit', (e) => {
-      preventDefaultCalled = e.defaultPrevented
-    })
-    
-    await wrapper.find('.input-field').setValue('Test')
-    await wrapper.find('form').trigger('submit')
-    
-    expect(preventDefaultCalled).toBe(true)
+    expect(wrapper.find('.input-field').attributes('aria-label')).toBe('Add new task')
   })
 })

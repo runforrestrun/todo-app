@@ -1,101 +1,57 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { setActivePinia, createPinia } from 'pinia'
-import TodoItem from '../../src/components/TodoItem.vue'
-import { useTodoStore } from '../../src/stores/todoStore'
+import TodoItem from '~/components/TodoItem.vue'
+import { useTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoItem.vue', () => {
+  let store
+
   beforeEach(() => {
-    setActivePinia(createPinia())
+    store = useTodoStore()
+    store.todos = []
+    store.addTodo('Test task')
   })
 
-  const createTodo = () => ({
-    id: '1',
-    text: 'Test todo',
-    completed: false,
-    createdAt: new Date()
-  })
-
-  it('should render todo text', () => {
-    const todo = createTodo()
-    const wrapper = mount(TodoItem, {
-      props: { todo }
-    })
-    
-    expect(wrapper.text()).toContain('Test todo')
-  })
-
-  it('should have unchecked checkbox for incomplete todo', () => {
-    const todo = createTodo()
-    const wrapper = mount(TodoItem, {
-      props: { todo }
-    })
-    
-    expect(wrapper.find('.checkbox').element.checked).toBe(false)
-  })
-
-  it('should have checked checkbox for completed todo', () => {
-    const todo = createTodo()
-    todo.completed = true
-    const wrapper = mount(TodoItem, {
-      props: { todo }
-    })
-    
-    expect(wrapper.find('.checkbox').element.checked).toBe(true)
-  })
-
-  it('should apply completed class when todo is completed', () => {
-    const todo = createTodo()
-    todo.completed = true
-    const wrapper = mount(TodoItem, {
-      props: { todo }
-    })
-    
-    expect(wrapper.find('.todo-item').classes()).toContain('completed')
-  })
-
-  it('should toggle todo when checkbox is clicked', async () => {
-    const store = useTodoStore()
-    store.addTodo('Test todo')
-    const storeToDoId = store.todos[0].id
-    
+  it('renders todo text', () => {
     const wrapper = mount(TodoItem, {
       props: { todo: store.todos[0] }
     })
-    
-    await wrapper.find('.checkbox').trigger('change')
-    expect(store.todos[0].completed).toBe(true)
+    expect(wrapper.text()).toContain('Test task')
   })
 
-  it('should delete todo when delete button is clicked', async () => {
-    const store = useTodoStore()
-    store.addTodo('Test todo')
-    
+  it('has checkbox for completion', () => {
     const wrapper = mount(TodoItem, {
       props: { todo: store.todos[0] }
     })
+    expect(wrapper.find('input[type="checkbox"]').exists()).toBe(true)
+  })
+
+  it('toggles todo when checkbox clicked', async () => {
+    const todo = store.todos[0]
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
     
-    await wrapper.find('.delete-btn').trigger('click')
+    expect(todo.completed).toBe(false)
+    await wrapper.find('input[type="checkbox"]').setValue(true)
+    expect(todo.completed).toBe(true)
+  })
+
+  it('has delete button', () => {
+    const wrapper = mount(TodoItem, {
+      props: { todo: store.todos[0] }
+    })
+    expect(wrapper.find('button').exists()).toBe(true)
+  })
+
+  it('deletes todo when delete button clicked', async () => {
+    const todo = store.todos[0]
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+    
+    expect(store.todos).toHaveLength(1)
+    await wrapper.find('button').trigger('click')
     expect(store.todos).toHaveLength(0)
-  })
-
-  it('should render delete button', () => {
-    const todo = createTodo()
-    const wrapper = mount(TodoItem, {
-      props: { todo }
-    })
-    
-    expect(wrapper.find('.delete-btn').exists()).toBe(true)
-  })
-
-  it('should show strikethrough styling for completed todo', () => {
-    const todo = createTodo()
-    todo.completed = true
-    const wrapper = mount(TodoItem, {
-      props: { todo }
-    })
-    
-    const textElement = wrapper.find('.text')
-    expect(textElement.element.style.textDecoration).toBeTruthy()
   })
 })

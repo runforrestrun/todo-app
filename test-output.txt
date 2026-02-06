@@ -1,0 +1,1081 @@
+
+> todo-app@0.0.0 test
+> vitest
+
+
+[1m[44m DEV [49m[22m [34mv4.0.18 [39m[90m/Volumes/Home/todo-app[39m
+
+ [31m❯[39m tests/unit/todoStore.spec.js [2m([22m[2m12 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 12[2mms[22m[39m
+       [32m✓[39m should start with empty todos array[32m 1[2mms[22m[39m
+       [32m✓[39m should add a new todo with text[32m 1[2mms[22m[39m
+[31m       [31m×[31m should not add empty todos[39m[32m 3[2mms[22m[39m
+       [32m✓[39m should trim whitespace from todo text[32m 0[2mms[22m[39m
+       [32m✓[39m should assign unique id to each todo[32m 0[2mms[22m[39m
+       [32m✓[39m should toggle todo completed state[32m 0[2mms[22m[39m
+       [32m✓[39m should not error if todo id not found[32m 0[2mms[22m[39m
+[31m       [31m×[31m should remove todo by id[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle deleting non-existent todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of completed todos[39m[32m 2[2mms[22m[39m
+[31m       [31m×[31m should return total count of todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of incomplete todos[39m[32m 0[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoItem.spec.js [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 28[2mms[22m[39m
+     [32m✓[39m should render todo text[32m 10[2mms[22m[39m
+     [32m✓[39m should have unchecked checkbox for incomplete todo[32m 4[2mms[22m[39m
+     [32m✓[39m should have checked checkbox for completed todo[32m 1[2mms[22m[39m
+     [32m✓[39m should apply completed class when todo is completed[32m 1[2mms[22m[39m
+     [32m✓[39m should toggle todo when checkbox is clicked[32m 3[2mms[22m[39m
+[31m     [31m×[31m should delete todo when delete button is clicked[39m[32m 5[2mms[22m[39m
+     [32m✓[39m should render delete button[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show strikethrough styling for completed todo[39m[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoInput.spec.js [2m([22m[2m9 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 33[2mms[22m[39m
+     [32m✓[39m should render input field and submit button[32m 12[2mms[22m[39m
+     [32m✓[39m should update input value when user types[32m 2[2mms[22m[39m
+     [32m✓[39m should add todo when submit button is clicked[32m 3[2mms[22m[39m
+     [32m✓[39m should clear input field after adding todo[32m 2[2mms[22m[39m
+[31m     [31m×[31m should add todo on Enter key[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m should not add empty todos[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m should handle multiple rapid additions[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should handle special characters in todo text[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should have aria-label on input for accessibility[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoFooter.spec.js [2m([22m[2m16 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[32m 39[2mms[22m[39m
+     [32m✓[39m should render footer with three stat cards[32m 12[2mms[22m[39m
+     [32m✓[39m should display stat labels: Total, Completed, Remaining[32m 1[2mms[22m[39m
+     [32m✓[39m should show 0 counts when no todos exist[32m 1[2mms[22m[39m
+     [32m✓[39m should update counts when todos are added[32m 2[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are completed[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are deleted[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should render progress bar[32m 1[2mms[22m[39m
+[31m     [31m×[31m should have hidden class on progress bar when no todos[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should remove hidden class when todos exist[32m 5[2mms[22m[39m
+[31m     [31m×[31m should show 0% progress when no todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 50% progress when half todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 100% progress when all todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should display correct progress percentage for odd todo counts[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should have success stat color for completed count[32m 0[2mms[22m[39m
+     [32m✓[39m should have danger stat color for remaining count[32m 0[2mms[22m[39m
+[31m     [31m×[31m should handle rapid changes in todo state[39m[32m 3[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoList.spec.js [2m([22m[2m6 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 50[2mms[22m[39m
+[31m     [31m×[31m should render empty state when no todos exist[39m[32m 13[2mms[22m[39m
+     [32m✓[39m should render todo items when todos exist[32m 7[2mms[22m[39m
+[31m     [31m×[31m should render multiple todos[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should pass todo data to TodoItem component[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m should hide empty state when todo is added[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should show empty state when all todos are deleted[39m[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 25 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould update counts when todos are completed
+[31m[1mAssertionError[22m: expected '6' to be '3' // Object.is equality[39m
+
+Expected: [32m"3"[39m
+Received: [31m"6"[39m
+
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m65:29[22m[39m
+    [90m 63| [39m    
+    [90m 64| [39m    [35mconst[39m stats [33m=[39m wrapper[33m.[39m[34mfindAll[39m([32m'.stat-value'[39m)
+    [90m 65| [39m    [34mexpect[39m(stats[[34m0[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'3'[39m)  [90m// Total[39m
+    [90m   | [39m                            [31m^[39m
+    [90m 66| [39m    [34mexpect[39m(stats[[34m1[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'2'[39m)  [90m// Completed[39m
+    [90m 67| [39m    [34mexpect[39m(stats[[34m2[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'1'[39m)  [90m// Remaining[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould update counts when todos are deleted
+[31m[1mAssertionError[22m: expected '8' to be '2' // Object.is equality[39m
+
+Expected: [32m"2"[39m
+Received: [31m"8"[39m
+
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m83:29[22m[39m
+    [90m 81| [39m    
+    [90m 82| [39m    [35mconst[39m stats [33m=[39m wrapper[33m.[39m[34mfindAll[39m([32m'.stat-value'[39m)
+    [90m 83| [39m    [34mexpect[39m(stats[[34m0[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'2'[39m)  [90m// Total[39m
+    [90m   | [39m                            [31m^[39m
+    [90m 84| [39m    [34mexpect[39m(stats[[34m1[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'0'[39m)  [90m// Completed[39m
+    [90m 85| [39m    [34mexpect[39m(stats[[34m2[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'2'[39m)  [90m// Remaining[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould have hidden class on progress bar when no todos
+[31m[1mAssertionError[22m: expected [ 'progress-bar' ] to include 'hidden'[39m
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m99:35[22m[39m
+    [90m 97| [39m    
+    [90m 98| [39m    [35mconst[39m progressBar [33m=[39m wrapper[33m.[39m[34mfind[39m([32m'.progress-bar'[39m)
+    [90m 99| [39m    [34mexpect[39m(progressBar[33m.[39m[34mclasses[39m())[33m.[39m[34mtoContain[39m([32m'hidden'[39m)
+    [90m   | [39m                                  [31m^[39m
+    [90m100| [39m  })
+    [90m101| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould show 0% progress when no todos are completed
+[31m[1mAssertionError[22m: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string[39m
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m122:42[22m[39m
+    [90m120| [39m    
+    [90m121| [39m    [35mconst[39m progress [33m=[39m wrapper[33m.[39m[34mfind[39m([32m'.progress'[39m)
+    [90m122| [39m    [34mexpect[39m(progress[33m.[39m[34mattributes[39m([32m'style'[39m))[33m.[39m[34mtoContain[39m([32m'width: 0%'[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m123| [39m  })
+    [90m124| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould show 50% progress when half todos are completed
+[31m[1mAssertionError[22m: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string[39m
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m140:42[22m[39m
+    [90m138| [39m    
+    [90m139| [39m    [35mconst[39m progress [33m=[39m wrapper[33m.[39m[34mfind[39m([32m'.progress'[39m)
+    [90m140| [39m    [34mexpect[39m(progress[33m.[39m[34mattributes[39m([32m'style'[39m))[33m.[39m[34mtoContain[39m([32m'width: 50%'[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m141| [39m  })
+    [90m142| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould show 100% progress when all todos are completed
+[31m[1mAssertionError[22m: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string[39m
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m156:42[22m[39m
+    [90m154| [39m    
+    [90m155| [39m    [35mconst[39m progress [33m=[39m wrapper[33m.[39m[34mfind[39m([32m'.progress'[39m)
+    [90m156| [39m    [34mexpect[39m(progress[33m.[39m[34mattributes[39m([32m'style'[39m))[33m.[39m[34mtoContain[39m([32m'width: 100%'[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m157| [39m  })
+    [90m158| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould display correct progress percentage for odd todo counts
+[31m[1mAssertionError[22m: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string[39m
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m173:42[22m[39m
+    [90m171| [39m    [90m// 1 out of 3 = 33%[39m
+    [90m172| [39m    [35mconst[39m progress [33m=[39m wrapper[33m.[39m[34mfind[39m([32m'.progress'[39m)
+    [90m173| [39m    [34mexpect[39m(progress[33m.[39m[34mattributes[39m([32m'style'[39m))[33m.[39m[34mtoContain[39m([32m'width: 33%'[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m174| [39m  })
+    [90m175| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoFooter.spec.js[2m > [22mTodoFooter.vue[2m > [22mshould handle rapid changes in todo state
+[31m[1mAssertionError[22m: expected '30' to be '10' // Object.is equality[39m
+
+Expected: [32m"[7m1[27m0"[39m
+Received: [31m"[7m3[27m0"[39m
+
+[36m [2m❯[22m tests/unit/TodoFooter.spec.js:[2m207:29[22m[39m
+    [90m205| [39m    
+    [90m206| [39m    [35mconst[39m stats [33m=[39m wrapper[33m.[39m[34mfindAll[39m([32m'.stat-value'[39m)
+    [90m207| [39m    [34mexpect[39m(stats[[34m0[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'10'[39m)  [90m// Total[39m
+    [90m   | [39m                            [31m^[39m
+    [90m208| [39m    [34mexpect[39m(stats[[34m1[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'5'[39m)   [90m// Completed[39m
+    [90m209| [39m    [34mexpect[39m(stats[[34m2[39m][33m.[39m[34mtext[39m())[33m.[39m[34mtoBe[39m([32m'5'[39m)   [90m// Remaining[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould add todo on Enter key
+[31m[1mAssertionError[22m: expected [ { id: '1770409461132', …(3) }, …(2) ] to have a length of 1 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m56:25[22m[39m
+    [90m 54| [39m    [35mawait[39m input[33m.[39m[34mtrigger[39m([32m'keydown.enter'[39m)
+    [90m 55| [39m    
+    [90m 56| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 57| [39m    [34mexpect[39m(input[33m.[39melement[33m.[39mvalue)[33m.[39m[34mtoBe[39m([32m''[39m)
+    [90m 58| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould not add empty todos
+[31m[1mAssertionError[22m: expected [ { id: '1770409461132', …(3) }, …(2) ] to have a length of +0 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m67:25[22m[39m
+    [90m 65| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 66| [39m    
+    [90m 67| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 68| [39m  })
+    [90m 69| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould handle multiple rapid additions
+[31m[1mAssertionError[22m: expected [ { id: '1770409461132', …(3) }, …(5) ] to have a length of 3 but got 6[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 6[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m83:25[22m[39m
+    [90m 81| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 82| [39m    
+    [90m 83| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 84| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 1'[39m)
+    [90m 85| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m1[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 2'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould handle special characters in todo text
+[31m[1mAssertionError[22m: expected [ { id: '1770409461132', …(3) }, …(6) ] to have a length of 1 but got 7[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 7[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m97:25[22m[39m
+    [90m 95| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 96| [39m    
+    [90m 97| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 98| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m(specialText)
+    [90m 99| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoItem.spec.js[2m > [22mTodoItem.vue[2m > [22mshould delete todo when delete button is clicked
+[31m[1mAssertionError[22m: expected [ { id: '1770409461138', …(3) } ] to have a length of +0 but got 1[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/unit/TodoItem.spec.js:[2m78:25[22m[39m
+    [90m 76| [39m    
+    [90m 77| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'.delete-btn'[39m)[33m.[39m[34mtrigger[39m([32m'click'[39m)
+    [90m 78| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 79| [39m  })
+    [90m 80| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoItem.spec.js[2m > [22mTodoItem.vue[2m > [22mshould show strikethrough styling for completed todo
+[31m[1mAssertionError[22m: expected '' to be truthy[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+""
+
+[36m [2m❯[22m tests/unit/TodoItem.spec.js:[2m98:54[22m[39m
+    [90m 96| [39m    
+    [90m 97| [39m    [35mconst[39m textElement [33m=[39m wrapper[33m.[39m[34mfind[39m([32m'.text'[39m)
+    [90m 98| [39m    [34mexpect[39m(textElement[33m.[39melement[33m.[39mstyle[33m.[39mtextDecoration)[33m.[39m[34mtoBeTruthy[39m()
+    [90m   | [39m                                                     [31m^[39m
+    [90m 99| [39m  })
+    [90m100| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoList.spec.js[2m > [22mTodoList.vue[2m > [22mshould render empty state when no todos exist
+[31m[1mAssertionError[22m: expected '📝No tasks yetAdd one to get organized' to contain 'No todos yet'[39m
+
+Expected: [32m"No t[7modos yet[27m"[39m
+Received: [31m"[7m📝[27mNo t[7masks yetAdd one to get organized[27m"[39m
+
+[36m [2m❯[22m tests/unit/TodoList.spec.js:[2m14:28[22m[39m
+    [90m 12| [39m    [35mconst[39m wrapper [33m=[39m [34mmount[39m([33mTodoList[39m)
+    [90m 13| [39m    
+    [90m 14| [39m    [34mexpect[39m(wrapper[33m.[39m[34mtext[39m())[33m.[39m[34mtoContain[39m([32m'No todos yet'[39m)
+    [90m   | [39m                           [31m^[39m
+    [90m 15| [39m    expect(wrapper.findComponent({ name: 'TodoItem' }).exists()).toBe(…
+    [90m 16| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoList.spec.js[2m > [22mTodoList.vue[2m > [22mshould render multiple todos
+[31m[1mAssertionError[22m: expected [ VueWrapper{ …(7) }, …(3) ] to have a length of 3 but got 4[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 4[39m
+
+[36m [2m❯[22m tests/unit/TodoList.spec.js:[2m39:23[22m[39m
+    [90m 37| [39m    
+    [90m 38| [39m    [35mconst[39m todoItems [33m=[39m wrapper[33m.[39m[34mfindAllComponents[39m({ name[33m:[39m [32m'TodoItem'[39m })
+    [90m 39| [39m    [34mexpect[39m(todoItems)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m   | [39m                      [31m^[39m
+    [90m 40| [39m  })
+    [90m 41| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoList.spec.js[2m > [22mTodoList.vue[2m > [22mshould pass todo data to TodoItem component
+[31m[1mAssertionError[22m: expected 'Test todo' to be 'Buy groceries' // Object.is equality[39m
+
+Expected: [32m"Buy groceries"[39m
+Received: [31m"Test todo"[39m
+
+[36m [2m❯[22m tests/unit/TodoList.spec.js:[2m50:41[22m[39m
+    [90m 48| [39m    
+    [90m 49| [39m    [35mconst[39m todoItem [33m=[39m wrapper[33m.[39m[34mfindComponent[39m({ name[33m:[39m [32m'TodoItem'[39m })
+    [90m 50| [39m    [34mexpect[39m(todoItem[33m.[39m[34mprops[39m([32m'todo'[39m)[33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Buy groceries'[39m)
+    [90m   | [39m                                        [31m^[39m
+    [90m 51| [39m  })
+    [90m 52| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoList.spec.js[2m > [22mTodoList.vue[2m > [22mshould hide empty state when todo is added
+[31m[1mAssertionError[22m: expected 'Test todo × Todo 1 × Todo 2 × Todo 3 …' to contain 'No todos yet'[39m
+
+Expected: [32m"No todos yet"[39m
+Received: [31m"Test todo × Todo 1 × Todo 2 × Todo 3 × Buy groceries ×"[39m
+
+[36m [2m❯[22m tests/unit/TodoList.spec.js:[2m57:28[22m[39m
+    [90m 55| [39m    [35mconst[39m store [33m=[39m [34museTodoStore[39m()
+    [90m 56| [39m    
+    [90m 57| [39m    [34mexpect[39m(wrapper[33m.[39m[34mtext[39m())[33m.[39m[34mtoContain[39m([32m'No todos yet'[39m)
+    [90m   | [39m                           [31m^[39m
+    [90m 58| [39m    
+    [90m 59| [39m    store[33m.[39m[34maddTodo[39m([32m'New todo'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoList.spec.js[2m > [22mTodoList.vue[2m > [22mshould show empty state when all todos are deleted
+[31m[1mAssertionError[22m: expected 'Todo 1 × Todo 2 × Todo 3 × Buy grocer…' to contain 'No todos yet'[39m
+
+Expected: [32m"No todos yet"[39m
+Received: [31m"Todo 1 × Todo 2 × Todo 3 × Buy groceries × Todo 1 ×"[39m
+
+[36m [2m❯[22m tests/unit/TodoList.spec.js:[2m76:28[22m[39m
+    [90m 74| [39m    [35mawait[39m wrapper[33m.[39mvm[33m.[39m[34m$nextTick[39m()
+    [90m 75| [39m    
+    [90m 76| [39m    [34mexpect[39m(wrapper[33m.[39m[34mtext[39m())[33m.[39m[34mtoContain[39m([32m'No todos yet'[39m)
+    [90m   | [39m                           [31m^[39m
+    [90m 77| [39m  })
+    [90m 78| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22maddTodo[2m > [22mshould not add empty todos
+[31m[1mAssertionError[22m: expected [ { id: '1770409461072', …(3) } ] to have a length of +0 but got 1[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m31:27[22m[39m
+    [90m 29| [39m      store[33m.[39m[34maddTodo[39m([32m'   '[39m)
+    [90m 30| [39m      
+    [90m 31| [39m      [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 32| [39m    })
+    [90m 33| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mdeleteTodo[2m > [22mshould remove todo by id
+[31m[1mAssertionError[22m: expected [ { id: '1770409461077', …(3) }, …(5) ] to have a length of 1 but got 6[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 6[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m78:27[22m[39m
+    [90m 76| [39m      store[33m.[39m[34mdeleteTodo[39m(todoId)
+    [90m 77| [39m      
+    [90m 78| [39m      [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 79| [39m      [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 2'[39m)
+    [90m 80| [39m    })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mdeleteTodo[2m > [22mshould handle deleting non-existent todo
+[31m[1mAssertionError[22m: expected [ { id: '1770409461077', …(3) }, …(6) ] to have a length of 1 but got 7[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 7[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m87:27[22m[39m
+    [90m 85| [39m      
+    [90m 86| [39m      [34mexpect[39m(() [33m=>[39m store[33m.[39m[34mdeleteTodo[39m([32m'non-existent'[39m))[33m.[39mnot[33m.[39m[34mtoThrow[39m()
+    [90m 87| [39m      [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 88| [39m    })
+    [90m 89| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mcompletedCount[2m > [22mshould return count of completed todos
+[31m[1mAssertionError[22m: expected { Object (fn, setter, ...) } to be +0 // Object.is equality[39m
+
+[32m- Expected:[39m 
+0
+
+[31m+ Received:[39m 
+ComputedRefImpl {
+  "__v_isReadonly": true,
+  "__v_isRef": true,
+  "_value": undefined,
+  "dep": Dep {
+    "__v_skip": true,
+    "activeLink": undefined,
+    "computed": [Circular],
+    "key": undefined,
+    "map": undefined,
+    "sc": 0,
+    "subs": undefined,
+    "subsHead": undefined,
+    "version": 0,
+  },
+  "deps": undefined,
+  "depsTail": undefined,
+  "effect": [Circular],
+  "flags": 16,
+  "fn": [Function anonymous],
+  "globalVersion": 17,
+  "isSSR": false,
+  "next": undefined,
+  "setter": undefined,
+}
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m98:36[22m[39m
+    [90m 96| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 3'[39m)
+    [90m 97| [39m      
+    [90m 98| [39m      [34mexpect[39m(store[33m.[39mcompletedCount)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 99| [39m      
+    [90m100| [39m      store[33m.[39m[34mtoggleTodo[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mid)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mtotalCount[2m > [22mshould return total count of todos
+[31m[1mAssertionError[22m: expected { Object (fn, setter, ...) } to be +0 // Object.is equality[39m
+
+[32m- Expected:[39m 
+0
+
+[31m+ Received:[39m 
+ComputedRefImpl {
+  "__v_isReadonly": true,
+  "__v_isRef": true,
+  "_value": undefined,
+  "dep": Dep {
+    "__v_skip": true,
+    "activeLink": undefined,
+    "computed": [Circular],
+    "key": undefined,
+    "map": undefined,
+    "sc": 0,
+    "subs": undefined,
+    "subsHead": undefined,
+    "version": 0,
+  },
+  "deps": undefined,
+  "depsTail": undefined,
+  "effect": [Circular],
+  "flags": 16,
+  "fn": [Function anonymous],
+  "globalVersion": 20,
+  "isSSR": false,
+  "next": undefined,
+  "setter": undefined,
+}
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m111:32[22m[39m
+    [90m109| [39m    [34mit[39m([32m'should return total count of todos'[39m[33m,[39m () [33m=>[39m {
+    [90m110| [39m      [35mconst[39m store [33m=[39m [34museTodoStore[39m()
+    [90m111| [39m      [34mexpect[39m(store[33m.[39mtotalCount)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m112| [39m      
+    [90m113| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 1'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mremainingCount[2m > [22mshould return count of incomplete todos
+[31m[1mAssertionError[22m: expected { Object (fn, setter, ...) } to be 2 // Object.is equality[39m
+
+[32m- Expected:[39m 
+2
+
+[31m+ Received:[39m 
+ComputedRefImpl {
+  "__v_isReadonly": true,
+  "__v_isRef": true,
+  "_value": undefined,
+  "dep": Dep {
+    "__v_skip": true,
+    "activeLink": undefined,
+    "computed": [Circular],
+    "key": undefined,
+    "map": undefined,
+    "sc": 0,
+    "subs": undefined,
+    "subsHead": undefined,
+    "version": 0,
+  },
+  "deps": undefined,
+  "depsTail": undefined,
+  "effect": [Circular],
+  "flags": 16,
+  "fn": [Function anonymous],
+  "globalVersion": 20,
+  "isSSR": false,
+  "next": undefined,
+  "setter": undefined,
+}
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m127:36[22m[39m
+    [90m125| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 2'[39m)
+    [90m126| [39m      
+    [90m127| [39m      [34mexpect[39m(store[33m.[39mremainingCount)[33m.[39m[34mtoBe[39m([34m2[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m128| [39m      
+    [90m129| [39m      store[33m.[39m[34mtoggleTodo[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mid)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m25 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 21:24:19
+[2m   Duration [22m 1.42s[2m (transform 220ms, setup 0ms, import 641ms, tests 162ms, environment 2.13s)[22m
+
+[1m[41m FAIL [49m[22m [31mTests failed. Watching for file changes...[39m
+       [2mpress [22m[1mh[22m[2m to show help[22m[2m, [22m[2mpress [22m[1mq[22m[2m to quit[22m
+c[3J[1m[44m RERUN [49m[22m [34m[2mtests/unit/todoStore.spec.js [22m[34mx1 [34m[39m
+
+ [31m❯[39m tests/unit/TodoList.spec.js [2m([22m[2m6 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 50[2mms[22m[39m
+[31m     [31m×[31m should render empty state when no todos exist[39m[32m 13[2mms[22m[39m
+     [32m✓[39m should render todo items when todos exist[32m 7[2mms[22m[39m
+[31m     [31m×[31m should render multiple todos[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should pass todo data to TodoItem component[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m should hide empty state when todo is added[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should show empty state when all todos are deleted[39m[32m 4[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoFooter.spec.js [2m([22m[2m16 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[32m 39[2mms[22m[39m
+     [32m✓[39m should render footer with three stat cards[32m 12[2mms[22m[39m
+     [32m✓[39m should display stat labels: Total, Completed, Remaining[32m 1[2mms[22m[39m
+     [32m✓[39m should show 0 counts when no todos exist[32m 1[2mms[22m[39m
+     [32m✓[39m should update counts when todos are added[32m 2[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are completed[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are deleted[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should render progress bar[32m 1[2mms[22m[39m
+[31m     [31m×[31m should have hidden class on progress bar when no todos[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should remove hidden class when todos exist[32m 5[2mms[22m[39m
+[31m     [31m×[31m should show 0% progress when no todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 50% progress when half todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 100% progress when all todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should display correct progress percentage for odd todo counts[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should have success stat color for completed count[32m 0[2mms[22m[39m
+     [32m✓[39m should have danger stat color for remaining count[32m 0[2mms[22m[39m
+[31m     [31m×[31m should handle rapid changes in todo state[39m[32m 3[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoItem.spec.js [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 28[2mms[22m[39m
+     [32m✓[39m should render todo text[32m 10[2mms[22m[39m
+     [32m✓[39m should have unchecked checkbox for incomplete todo[32m 4[2mms[22m[39m
+     [32m✓[39m should have checked checkbox for completed todo[32m 1[2mms[22m[39m
+     [32m✓[39m should apply completed class when todo is completed[32m 1[2mms[22m[39m
+     [32m✓[39m should toggle todo when checkbox is clicked[32m 3[2mms[22m[39m
+[31m     [31m×[31m should delete todo when delete button is clicked[39m[32m 5[2mms[22m[39m
+     [32m✓[39m should render delete button[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show strikethrough styling for completed todo[39m[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoInput.spec.js [2m([22m[2m9 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 33[2mms[22m[39m
+     [32m✓[39m should render input field and submit button[32m 12[2mms[22m[39m
+     [32m✓[39m should update input value when user types[32m 2[2mms[22m[39m
+     [32m✓[39m should add todo when submit button is clicked[32m 3[2mms[22m[39m
+     [32m✓[39m should clear input field after adding todo[32m 2[2mms[22m[39m
+[31m     [31m×[31m should add todo on Enter key[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m should not add empty todos[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m should handle multiple rapid additions[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should handle special characters in todo text[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should have aria-label on input for accessibility[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/todoStore.spec.js [2m([22m[2m12 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+       [32m✓[39m should start with empty todos array[32m 1[2mms[22m[39m
+[31m       [31m×[31m should add a new todo with text[39m[32m 10[2mms[22m[39m
+       [32m✓[39m should not add empty todos[32m 0[2mms[22m[39m
+[31m       [31m×[31m should trim whitespace from todo text[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should assign unique id to each todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should toggle todo completed state[39m[32m 0[2mms[22m[39m
+       [32m✓[39m should not error if todo id not found[32m 0[2mms[22m[39m
+[31m       [31m×[31m should remove todo by id[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should handle deleting non-existent todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of completed todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return total count of todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of incomplete todos[39m[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22maddTodo[2m > [22mshould add a new todo with text
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m22:27[22m[39m
+    [90m 20| [39m      store[33m.[39m[34maddTodo[39m([32m'Buy groceries'[39m)
+    [90m 21| [39m      
+    [90m 22| [39m      [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 23| [39m      [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Buy groceries'[39m)
+    [90m 24| [39m      [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mcompleted)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22maddTodo[2m > [22mshould trim whitespace from todo text
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'text')[39m
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m37:29[22m[39m
+    [90m 35| [39m      store[33m.[39m[34maddTodo[39m([32m'  Buy groceries  '[39m)
+    [90m 36| [39m      
+    [90m 37| [39m      [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Buy groceries'[39m)
+    [90m   | [39m                            [31m^[39m
+    [90m 38| [39m    })
+    [90m 39| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22maddTodo[2m > [22mshould assign unique id to each todo
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'id')[39m
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m44:29[22m[39m
+    [90m 42| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 2'[39m)
+    [90m 43| [39m      
+    [90m 44| [39m      [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mid)[33m.[39mnot[33m.[39m[34mtoBe[39m(store[33m.[39mtodos[[34m1[39m][33m.[39mid)
+    [90m   | [39m                            [31m^[39m
+    [90m 45| [39m    })
+    [90m 46| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mtoggleTodo[2m > [22mshould toggle todo completed state
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'id')[39m
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m51:37[22m[39m
+    [90m 49| [39m    [34mit[39m([32m'should toggle todo completed state'[39m[33m,[39m () [33m=>[39m {
+    [90m 50| [39m      store[33m.[39m[34maddTodo[39m([32m'Test todo'[39m)
+    [90m 51| [39m      [35mconst[39m todoId [33m=[39m store[33m.[39mtodos[[34m0[39m][33m.[39mid
+    [90m   | [39m                                    [31m^[39m
+    [90m 52| [39m      
+    [90m 53| [39m      [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mcompleted)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mdeleteTodo[2m > [22mshould remove todo by id
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'id')[39m
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m70:37[22m[39m
+    [90m 68| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 2'[39m)
+    [90m 69| [39m      
+    [90m 70| [39m      [35mconst[39m todoId [33m=[39m store[33m.[39mtodos[[34m0[39m][33m.[39mid
+    [90m   | [39m                                    [31m^[39m
+    [90m 71| [39m      store[33m.[39m[34mdeleteTodo[39m(todoId)
+    [90m 72| [39m      
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mdeleteTodo[2m > [22mshould handle deleting non-existent todo
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m81:27[22m[39m
+    [90m 79| [39m      
+    [90m 80| [39m      [34mexpect[39m(() [33m=>[39m store[33m.[39m[34mdeleteTodo[39m([32m'non-existent'[39m))[33m.[39mnot[33m.[39m[34mtoThrow[39m()
+    [90m 81| [39m      [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 82| [39m    })
+    [90m 83| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mcompletedCount[2m > [22mshould return count of completed todos
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'id')[39m
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m93:39[22m[39m
+    [90m 91| [39m      [34mexpect[39m(store[33m.[39mcompletedCount[33m.[39mvalue)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m 92| [39m      
+    [90m 93| [39m      store[33m.[39m[34mtoggleTodo[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mid)
+    [90m   | [39m                                      [31m^[39m
+    [90m 94| [39m      [34mexpect[39m(store[33m.[39mcompletedCount[33m.[39mvalue)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m 95| [39m      
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mtotalCount[2m > [22mshould return total count of todos
+[31m[1mAssertionError[22m: expected 11 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 11[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m103:38[22m[39m
+    [90m101| [39m  [34mdescribe[39m([32m'totalCount'[39m[33m,[39m () [33m=>[39m {
+    [90m102| [39m    [34mit[39m([32m'should return total count of todos'[39m[33m,[39m () [33m=>[39m {
+    [90m103| [39m      [34mexpect[39m(store[33m.[39mtotalCount[33m.[39mvalue)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                                     [31m^[39m
+    [90m104| [39m      
+    [90m105| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 1'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/todoStore.spec.js[2m > [22museTodoStore Composable[2m > [22mremainingCount[2m > [22mshould return count of incomplete todos
+[31m[1mAssertionError[22m: expected 13 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 13[39m
+
+[36m [2m❯[22m tests/unit/todoStore.spec.js:[2m118:42[22m[39m
+    [90m116| [39m      store[33m.[39m[34maddTodo[39m([32m'Todo 2'[39m)
+    [90m117| [39m      
+    [90m118| [39m      [34mexpect[39m(store[33m.[39mremainingCount[33m.[39mvalue)[33m.[39m[34mtoBe[39m([34m2[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m119| [39m      
+    [90m120| [39m      store[33m.[39m[34mtoggleTodo[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mid)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m28 failed[39m[22m[2m | [22m[1m[32m23 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 21:25:47
+[2m   Duration [22m 72ms
+
+[1m[41m FAIL [49m[22m [31mTests failed. Watching for file changes...[39m
+       [2mpress [22m[1mh[22m[2m to show help[22m[2m, [22m[2mpress [22m[1mq[22m[2m to quit[22m
+c[3J[1m[44m RERUN [49m[22m [34m[2mtests/unit/TodoInput.spec.js [22m[34mx1 [34m[39m
+
+ [31m❯[39m tests/unit/TodoList.spec.js [2m([22m[2m6 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 50[2mms[22m[39m
+[31m     [31m×[31m should render empty state when no todos exist[39m[32m 13[2mms[22m[39m
+     [32m✓[39m should render todo items when todos exist[32m 7[2mms[22m[39m
+[31m     [31m×[31m should render multiple todos[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should pass todo data to TodoItem component[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m should hide empty state when todo is added[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should show empty state when all todos are deleted[39m[32m 4[2mms[22m[39m
+ [31m❯[39m tests/unit/todoStore.spec.js [2m([22m[2m12 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+       [32m✓[39m should start with empty todos array[32m 1[2mms[22m[39m
+[31m       [31m×[31m should add a new todo with text[39m[32m 10[2mms[22m[39m
+       [32m✓[39m should not add empty todos[32m 0[2mms[22m[39m
+[31m       [31m×[31m should trim whitespace from todo text[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should assign unique id to each todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should toggle todo completed state[39m[32m 0[2mms[22m[39m
+       [32m✓[39m should not error if todo id not found[32m 0[2mms[22m[39m
+[31m       [31m×[31m should remove todo by id[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should handle deleting non-existent todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of completed todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return total count of todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of incomplete todos[39m[32m 0[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoFooter.spec.js [2m([22m[2m16 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[32m 39[2mms[22m[39m
+     [32m✓[39m should render footer with three stat cards[32m 12[2mms[22m[39m
+     [32m✓[39m should display stat labels: Total, Completed, Remaining[32m 1[2mms[22m[39m
+     [32m✓[39m should show 0 counts when no todos exist[32m 1[2mms[22m[39m
+     [32m✓[39m should update counts when todos are added[32m 2[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are completed[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are deleted[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should render progress bar[32m 1[2mms[22m[39m
+[31m     [31m×[31m should have hidden class on progress bar when no todos[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should remove hidden class when todos exist[32m 5[2mms[22m[39m
+[31m     [31m×[31m should show 0% progress when no todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 50% progress when half todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 100% progress when all todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should display correct progress percentage for odd todo counts[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should have success stat color for completed count[32m 0[2mms[22m[39m
+     [32m✓[39m should have danger stat color for remaining count[32m 0[2mms[22m[39m
+[31m     [31m×[31m should handle rapid changes in todo state[39m[32m 3[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoItem.spec.js [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 28[2mms[22m[39m
+     [32m✓[39m should render todo text[32m 10[2mms[22m[39m
+     [32m✓[39m should have unchecked checkbox for incomplete todo[32m 4[2mms[22m[39m
+     [32m✓[39m should have checked checkbox for completed todo[32m 1[2mms[22m[39m
+     [32m✓[39m should apply completed class when todo is completed[32m 1[2mms[22m[39m
+     [32m✓[39m should toggle todo when checkbox is clicked[32m 3[2mms[22m[39m
+[31m     [31m×[31m should delete todo when delete button is clicked[39m[32m 5[2mms[22m[39m
+     [32m✓[39m should render delete button[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show strikethrough styling for completed todo[39m[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoInput.spec.js [2m([22m[2m9 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 51[2mms[22m[39m
+     [32m✓[39m should render input field and submit button[32m 19[2mms[22m[39m
+     [32m✓[39m should update input value when user types[32m 5[2mms[22m[39m
+     [32m✓[39m should add todo when submit button is clicked[32m 4[2mms[22m[39m
+     [32m✓[39m should clear input field after adding todo[32m 1[2mms[22m[39m
+[31m     [31m×[31m should add todo on Enter key[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m should not add empty todos[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m should handle multiple rapid additions[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m should handle special characters in todo text[39m[32m 5[2mms[22m[39m
+     [32m✓[39m should have aria-label on input for accessibility[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould add todo on Enter key
+[31m[1mAssertionError[22m: expected [ { id: '1770409551409', …(3) }, …(2) ] to have a length of 1 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m59:25[22m[39m
+    [90m 57| [39m    [35mawait[39m input[33m.[39m[34mtrigger[39m([32m'keydown.enter'[39m)
+    [90m 58| [39m    
+    [90m 59| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 60| [39m    [34mexpect[39m(input[33m.[39melement[33m.[39mvalue)[33m.[39m[34mtoBe[39m([32m''[39m)
+    [90m 61| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould not add empty todos
+[31m[1mAssertionError[22m: expected [ { id: '1770409551409', …(3) }, …(2) ] to have a length of +0 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m70:25[22m[39m
+    [90m 68| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 69| [39m    
+    [90m 70| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 71| [39m  })
+    [90m 72| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould handle multiple rapid additions
+[31m[1mAssertionError[22m: expected [ { id: '1770409551409', …(3) }, …(5) ] to have a length of 3 but got 6[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 6[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m86:25[22m[39m
+    [90m 84| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 85| [39m    
+    [90m 86| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 87| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 1'[39m)
+    [90m 88| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m1[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 2'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould handle special characters in todo text
+[31m[1mAssertionError[22m: expected [ { id: '1770409551409', …(3) }, …(6) ] to have a length of 1 but got 7[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 7[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m100:25[22m[39m
+    [90m 98| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 99| [39m    
+    [90m100| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m101| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m(specialText)
+    [90m102| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m28 failed[39m[22m[2m | [22m[1m[32m23 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 21:25:51
+[2m   Duration [22m 115ms
+
+[1m[41m FAIL [49m[22m [31mTests failed. Watching for file changes...[39m
+       [2mpress [22m[1mh[22m[2m to show help[22m[2m, [22m[2mpress [22m[1mq[22m[2m to quit[22m
+c[3J[1m[44m RERUN [49m[22m [34m[2mtests/unit/TodoInput.spec.js [22m[34mx2 [34m[39m
+
+ [31m❯[39m tests/unit/TodoList.spec.js [2m([22m[2m6 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 50[2mms[22m[39m
+[31m     [31m×[31m should render empty state when no todos exist[39m[32m 13[2mms[22m[39m
+     [32m✓[39m should render todo items when todos exist[32m 7[2mms[22m[39m
+[31m     [31m×[31m should render multiple todos[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should pass todo data to TodoItem component[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m should hide empty state when todo is added[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should show empty state when all todos are deleted[39m[32m 4[2mms[22m[39m
+ [31m❯[39m tests/unit/todoStore.spec.js [2m([22m[2m12 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+       [32m✓[39m should start with empty todos array[32m 1[2mms[22m[39m
+[31m       [31m×[31m should add a new todo with text[39m[32m 10[2mms[22m[39m
+       [32m✓[39m should not add empty todos[32m 0[2mms[22m[39m
+[31m       [31m×[31m should trim whitespace from todo text[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should assign unique id to each todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should toggle todo completed state[39m[32m 0[2mms[22m[39m
+       [32m✓[39m should not error if todo id not found[32m 0[2mms[22m[39m
+[31m       [31m×[31m should remove todo by id[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should handle deleting non-existent todo[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of completed todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return total count of todos[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m should return count of incomplete todos[39m[32m 0[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoFooter.spec.js [2m([22m[2m16 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[32m 39[2mms[22m[39m
+     [32m✓[39m should render footer with three stat cards[32m 12[2mms[22m[39m
+     [32m✓[39m should display stat labels: Total, Completed, Remaining[32m 1[2mms[22m[39m
+     [32m✓[39m should show 0 counts when no todos exist[32m 1[2mms[22m[39m
+     [32m✓[39m should update counts when todos are added[32m 2[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are completed[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should update counts when todos are deleted[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should render progress bar[32m 1[2mms[22m[39m
+[31m     [31m×[31m should have hidden class on progress bar when no todos[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should remove hidden class when todos exist[32m 5[2mms[22m[39m
+[31m     [31m×[31m should show 0% progress when no todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 50% progress when half todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show 100% progress when all todos are completed[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should display correct progress percentage for odd todo counts[39m[32m 2[2mms[22m[39m
+     [32m✓[39m should have success stat color for completed count[32m 0[2mms[22m[39m
+     [32m✓[39m should have danger stat color for remaining count[32m 0[2mms[22m[39m
+[31m     [31m×[31m should handle rapid changes in todo state[39m[32m 3[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoItem.spec.js [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 28[2mms[22m[39m
+     [32m✓[39m should render todo text[32m 10[2mms[22m[39m
+     [32m✓[39m should have unchecked checkbox for incomplete todo[32m 4[2mms[22m[39m
+     [32m✓[39m should have checked checkbox for completed todo[32m 1[2mms[22m[39m
+     [32m✓[39m should apply completed class when todo is completed[32m 1[2mms[22m[39m
+     [32m✓[39m should toggle todo when checkbox is clicked[32m 3[2mms[22m[39m
+[31m     [31m×[31m should delete todo when delete button is clicked[39m[32m 5[2mms[22m[39m
+     [32m✓[39m should render delete button[32m 1[2mms[22m[39m
+[31m     [31m×[31m should show strikethrough styling for completed todo[39m[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/TodoInput.spec.js [2m([22m[2m9 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 65[2mms[22m[39m
+     [32m✓[39m should render input field and submit button[32m 14[2mms[22m[39m
+     [32m✓[39m should update input value when user types[32m 21[2mms[22m[39m
+[31m     [31m×[31m should add todo when submit button is clicked[39m[32m 21[2mms[22m[39m
+     [32m✓[39m should clear input field after adding todo[32m 3[2mms[22m[39m
+[31m     [31m×[31m should add todo on Enter key[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m should not add empty todos[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should handle multiple rapid additions[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m should handle special characters in todo text[39m[32m 1[2mms[22m[39m
+     [32m✓[39m should have aria-label on input for accessibility[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould add todo when submit button is clicked
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m38:25[22m[39m
+    [90m 36| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 37| [39m    
+    [90m 38| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 39| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Test todo'[39m)
+    [90m 40| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould add todo on Enter key
+[31m[1mAssertionError[22m: expected [ { id: '1770409555021', …(3) }, …(2) ] to have a length of 1 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m60:25[22m[39m
+    [90m 58| [39m    [35mawait[39m input[33m.[39m[34mtrigger[39m([32m'keydown.enter'[39m)
+    [90m 59| [39m    
+    [90m 60| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 61| [39m    [34mexpect[39m(input[33m.[39melement[33m.[39mvalue)[33m.[39m[34mtoBe[39m([32m''[39m)
+    [90m 62| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould not add empty todos
+[31m[1mAssertionError[22m: expected [ { id: '1770409555021', …(3) }, …(2) ] to have a length of +0 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m71:25[22m[39m
+    [90m 69| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 70| [39m    
+    [90m 71| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 72| [39m  })
+    [90m 73| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould handle multiple rapid additions
+[31m[1mAssertionError[22m: expected [ { id: '1770409555021', …(3) }, …(5) ] to have a length of 3 but got 6[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 6[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m87:25[22m[39m
+    [90m 85| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m 86| [39m    
+    [90m 87| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 88| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 1'[39m)
+    [90m 89| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m1[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'Todo 2'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/TodoInput.spec.js[2m > [22mTodoInput.vue[2m > [22mshould handle special characters in todo text
+[31m[1mAssertionError[22m: expected [ { id: '1770409555021', …(3) }, …(6) ] to have a length of 1 but got 7[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 7[39m
+
+[36m [2m❯[22m tests/unit/TodoInput.spec.js:[2m101:25[22m[39m
+    [90m 99| [39m    [35mawait[39m wrapper[33m.[39m[34mfind[39m([32m'form'[39m)[33m.[39m[34mtrigger[39m([32m'submit'[39m)
+    [90m100| [39m    
+    [90m101| [39m    [34mexpect[39m(store[33m.[39mtodos)[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m102| [39m    [34mexpect[39m(store[33m.[39mtodos[[34m0[39m][33m.[39mtext)[33m.[39m[34mtoBe[39m(specialText)
+    [90m103| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m29 failed[39m[22m[2m | [22m[1m[32m22 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 21:25:54
+[2m   Duration [22m 145ms
+
+[1m[41m FAIL [49m[22m [31mTests failed. Watching for file changes...[39m
+       [2mpress [22m[1mh[22m[2m to show help[22m[2m, [22m[2mpress [22m[1mq[22m[2m to quit[22m
+[31mCancelling test run. Press CTRL+c again to exit forcefully.
+[39m

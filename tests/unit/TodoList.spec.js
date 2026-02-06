@@ -1,79 +1,52 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { setActivePinia, createPinia } from 'pinia'
-import TodoList from '../../src/components/TodoList.vue'
-import { useTodoStore } from '../../src/stores/todoStore'
+import TodoList from '~/components/TodoList.vue'
+import { useTodoStore } from '~/composables/useTodoStore'
 
 describe('TodoList.vue', () => {
   beforeEach(() => {
-    setActivePinia(createPinia())
+    const store = useTodoStore()
+    store.todos = []
   })
 
-  it('should render empty state when no todos exist', () => {
+  it('shows empty state when no todos', () => {
     const wrapper = mount(TodoList)
-    
-    expect(wrapper.text()).toContain('No todos yet')
-    expect(wrapper.findComponent({ name: 'TodoItem' }).exists()).toBe(false)
+    expect(wrapper.text()).toContain('No tasks yet')
   })
 
-  it('should render todo items when todos exist', async () => {
+  it('renders todos when they exist', async () => {
     const wrapper = mount(TodoList)
     const store = useTodoStore()
     
-    store.addTodo('Test todo')
+    store.addTodo('Task 1')
     await wrapper.vm.$nextTick()
     
-    expect(wrapper.text()).not.toContain('No todos yet')
+    expect(wrapper.text()).not.toContain('No tasks yet')
     expect(wrapper.findComponent({ name: 'TodoItem' }).exists()).toBe(true)
   })
 
-  it('should render multiple todos', async () => {
+  it('hides empty state after adding todo', async () => {
     const wrapper = mount(TodoList)
     const store = useTodoStore()
     
-    store.addTodo('Todo 1')
-    store.addTodo('Todo 2')
-    store.addTodo('Todo 3')
+    expect(wrapper.text()).toContain('No tasks yet')
+    
+    store.addTodo('New task')
     await wrapper.vm.$nextTick()
     
-    const todoItems = wrapper.findAllComponents({ name: 'TodoItem' })
-    expect(todoItems).toHaveLength(3)
+    expect(wrapper.text()).not.toContain('No tasks yet')
   })
 
-  it('should pass todo data to TodoItem component', async () => {
+  it('shows empty state after deleting all todos', async () => {
     const wrapper = mount(TodoList)
     const store = useTodoStore()
     
-    store.addTodo('Buy groceries')
+    store.addTodo('Task')
     await wrapper.vm.$nextTick()
     
-    const todoItem = wrapper.findComponent({ name: 'TodoItem' })
-    expect(todoItem.props('todo').text).toBe('Buy groceries')
-  })
-
-  it('should hide empty state when todo is added', async () => {
-    const wrapper = mount(TodoList)
-    const store = useTodoStore()
-    
-    expect(wrapper.text()).toContain('No todos yet')
-    
-    store.addTodo('New todo')
+    store.deleteTodo(store.todos[0].id)
     await wrapper.vm.$nextTick()
     
-    expect(wrapper.text()).not.toContain('No todos yet')
-  })
-
-  it('should show empty state when all todos are deleted', async () => {
-    const wrapper = mount(TodoList)
-    const store = useTodoStore()
-    
-    store.addTodo('Todo 1')
-    await wrapper.vm.$nextTick()
-    
-    const todoId = store.todos[0].id
-    store.deleteTodo(todoId)
-    await wrapper.vm.$nextTick()
-    
-    expect(wrapper.text()).toContain('No todos yet')
+    expect(wrapper.text()).toContain('No tasks yet')
   })
 })

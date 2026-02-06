@@ -8,7 +8,7 @@ export function useTodoStore() {
   const addTodo = (text) => {
     if (!text || !String(text).trim()) return
     state.todos.push({
-      id: Date.now().toString(),
+      id: Date.now().toString() + Math.random(),
       text: String(text).trim(),
       completed: false,
       createdAt: new Date()
@@ -38,4 +38,10 @@ export function useTodoStore() {
     totalCount,
     remainingCount
   }
+}
+
+// For testing - clear all todos
+export function resetTodoStore() {
+  const store = useTodoStore()
+  store.todos.length = 0
 }
